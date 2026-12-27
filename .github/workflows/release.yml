@@ -6,14 +6,14 @@ on:
       - 'v*'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
@@ -49,14 +49,39 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $hash = (Get-FileHash -LiteralPath 'DualMouse.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
           [System.IO.File]::WriteAllText("$PWD\DualMouse.exe.sha256", "$hash  DualMouse.exe`n", (New-Object System.Text.UTF8Encoding($false)))
-          "HASH=$hash" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Stage release files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dualmouse-release
+          path: |
+            DualMouse.exe
+            DualMouse.exe.sha256
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Retrieve release files
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: dualmouse-release
 
       - name: Publish GitHub Release
         shell: powershell
         env:
+          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
+          $hash = (Get-FileHash -LiteralPath 'DualMouse.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ((Get-Content -LiteralPath 'DualMouse.exe.sha256' -Raw).Trim() -cne "$hash  DualMouse.exe") {
+            throw "Release checksum mismatch"
+          }
           $template = @'
           ### Checksum (SHA-256)
           ```text
@@ -66,6 +91,6 @@ jobs:
           ### Windows SmartScreen note
           `DualMouse.exe` is built directly from source in this repository by GitHub Actions and is currently unsigned, so Windows SmartScreen may show an "Unknown publisher" prompt. Verify the SHA-256 hash above before running, or build locally with `.\build.ps1`.
           '@
-          $notes = $template.Replace('__HASH__', $env:HASH)
+          $notes = $template.Replace('__HASH__', $hash)
           [System.IO.File]::WriteAllText("$PWD\release-notes.md", $notes, (New-Object System.Text.UTF8Encoding($false)))
           gh release create $env:GITHUB_REF_NAME --verify-tag DualMouse.exe DualMouse.exe.sha256 --title "DualMouse $env:GITHUB_REF_NAME" --notes-file release-notes.md --generate-notes
