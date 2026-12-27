@@ -237,6 +237,9 @@ a:hover {
 
 /* Interactive DualMouse Window Replica */
 .sim-frame {
+  width: 100%;
+  max-width: 420px;
+  justify-self: end;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -341,7 +344,7 @@ a:hover {
 
 .sim-slots {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 12px;
 }
 
@@ -806,6 +809,7 @@ kbd {
     gap: 32px;
   }
 
+  .sim-frame,
   .setup-shot {
     justify-self: center;
   }
