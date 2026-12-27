@@ -1,0 +1,39 @@
+# Local archives and personal settings
+/temp/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+.cloudflare/
+node_modules/
+*.log
+*.pfx
+*.p12
+*.key
+*.pem
+*.sha256
+*.zip
+*.bak
+
+config.json
+config.json.tmp
+language.txt
+
+# Build products
+*.exe
+*.pdb
+*.obj
+bin/
+obj/
+TestResults/
+
+# Local tools and desktop metadata
+.vs/
+*.suo
+*.user
+*.tmp
+Thumbs.db
+Desktop.ini
+.DS_Store

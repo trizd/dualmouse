@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dualmouse.com/sitemap.xml

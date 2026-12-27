@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DualMouse — 为 Windows 上的每只鼠标分别记住左右手</title>
+  <meta name="description" content="DualMouse 可以为 Windows 10/11 上的每只鼠标独立记忆左右手主键设置。离线运行、零遥测、开源免费。">
+  <link rel="canonical" href="https://dualmouse.com/zh-CN/">
+  <link rel="alternate" hreflang="en" href="https://dualmouse.com/">
+  <link rel="alternate" hreflang="zh-CN" href="https://dualmouse.com/zh-CN/">
+  <link rel="alternate" hreflang="x-default" href="https://dualmouse.com/">
+  <meta property="og:title" content="DualMouse — 为 Windows 上的每只鼠标分别记住左右手">
+  <meta property="og:description" content="键盘左右各放一只鼠标，移动或滚动哪只，Windows 自动切换到它的主键设置。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dualmouse.com/zh-CN/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/zh-CN/">
+        <img class="brand-mark" src="/icon.svg" alt="" width="28" height="28">
+        <span>DualMouse</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#setup">快速上手</a>
+        <a href="#behavior">工作原理</a>
+        <a href="#privacy">隐私声明</a>
+        <a href="#download">下载</a>
+        <a class="nav-github" href="https://github.com/trizd/dualmouse">GitHub</a>
+        <a class="lang-switch" href="/" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>左右手各一只鼠标，移动即切换主键。</h1>
+          <p class="hero-lead">DualMouse 可以为 Windows 上的每只鼠标分别记住左右手设置。两只鼠标共用一个系统光标，放在键盘两侧，移动或滚动想用的那只即可自动切换。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/trizd/dualmouse/releases/latest">下载最新版</a>
+            <a class="btn btn-secondary" href="https://github.com/trizd/dualmouse">查看源码</a>
+          </div>
+          <p class="hero-meta">Windows 10/11 · .NET Framework 4.8 · MIT 开源 · 离线零遥测</p>
+        </div>
+
+        <div class="sim-frame" id="preview" role="region" data-sim data-mode="left" data-paused="false" tabindex="0" aria-label="DualMouse 切换效果交互演示">
+          <div class="sim-bar">
+            <div class="sim-tray">
+              <svg class="tray-arrow" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M1 8L8 1v4.5h7v5H8V15L1 8z"/>
+              </svg>
+              <span class="sim-tray-text" aria-live="polite" data-tray-text>左手模式 · 鼠标 A</span>
+            </div>
+            <button type="button" class="pause-toggle" data-pause-btn aria-pressed="false">暂停自动切换</button>
+          </div>
+          <div class="sim-body">
+            <p class="sim-instruction">交互演示：悬停或点击卡片，模拟切换当前使用的鼠标。</p>
+            <div class="sim-slots">
+              <div class="sim-slot" data-name="鼠标 A" data-active="true" data-hand="left" tabindex="0" role="group" aria-label="鼠标 A">
+                <div class="slot-head">
+                  <h2 class="slot-title">鼠标 A</h2>
+                </div>
+                <p class="slot-state"><span class="state-dot" aria-hidden="true"></span><span data-slot-state>使用中</span></p>
+                <div class="hand-controls">
+                  <button type="button" class="hand-btn" data-side="left" aria-pressed="true">左手 (L)</button>
+                  <button type="button" class="hand-btn" data-side="right" aria-pressed="false">右手 (R)</button>
+                </div>
+              </div>
+              <div class="sim-slot" data-name="鼠标 B" data-active="false" data-hand="right" tabindex="0" role="group" aria-label="鼠标 B">
+                <div class="slot-head">
+                  <h2 class="slot-title">鼠标 B</h2>
+                </div>
+                <p class="slot-state"><span class="state-dot" aria-hidden="true"></span><span data-slot-state>选择此卡片即可修改</span></p>
+                <div class="hand-controls">
+                  <button type="button" class="hand-btn" data-side="left" aria-pressed="false" disabled>左手 (L)</button>
+                  <button type="button" class="hand-btn" data-side="right" aria-pressed="true" disabled>右手 (R)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sim-foot">
+            <span class="sim-primary-pill" data-primary-label>物理右键为主键（左手模式）</span>
+            <span class="sim-shortcut">快捷键：<kbd>L</kbd> / <kbd>R</kbd></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup">
+      <div class="wrap setup-grid">
+        <div>
+          <div class="section-head">
+            <h2>一分钟完成设置</h2>
+            <p>无需安装驱动，无后台服务，单文件绿色运行。</p>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <h3>运行 DualMouse.exe</h3>
+              <p>下载发布版可执行文件，或用 PowerShell 从源码编译。首次启动会自动打开设置窗口。</p>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <h3>移动鼠标并选择左右手</h3>
+              <p>移动左手鼠标并选择<strong>左手 (L)</strong>，此时物理右键为主键；再移动另一只鼠标保持<strong>右手 (R)</strong>。</p>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <h3>点击“完成”</h3>
+              <p>设置自动保存并常驻系统托盘：橙色左箭头表示左手模式，蓝色右箭头表示右手模式。</p>
+            </li>
+          </ol>
+        </div>
+        <figure class="setup-shot">
+          <img src="/settings-zh-CN.png" alt="DualMouse Windows 设置窗口，显示鼠标 1 处于左手模式使用中，鼠标 2 为右手模式" width="282" height="394" loading="lazy">
+          <figcaption>DualMouse 实际设置窗口截图（v0.2.0）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="behavior">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>贴合日常双鼠操作</h2>
+          <p>通过 Windows Raw Input 识别当前设备，并调用 <span class="inline-code">SwapMouseButton</span> 切换当前会话主键，不改写系统保存的鼠标偏好。</p>
+        </div>
+        <dl class="notes-grid">
+          <div class="note-item">
+            <dt>先移动或滚动，再点击</dt>
+            <dd>换鼠标后建议先移动或滚动。完全静止时首次点击可能沿用上一只鼠标的设置；单设备按键操作会在松开全部按键后切换。</dd>
+          </div>
+          <div class="note-item">
+            <dt>拖动与多设备防误切</dt>
+            <dd>拖动期间自动暂停切换。若两只鼠标同时按键，松键后保持当前模式不被打断。</dd>
+          </div>
+          <div class="note-item">
+            <dt>随时手动暂停</dt>
+            <dd>在托盘右键菜单勾选<strong>暂停自动切换</strong>，箭头变灰并由 Windows 管理主键。重启程序会清除手动暂停状态。</dd>
+          </div>
+          <div class="note-item">
+            <dt>双卡片显示，多设备记忆</dt>
+            <dd>设置窗口显示最近使用的两只设备，第三只设备会替换最久未用的卡片，原有配置不会丢失。</dd>
+          </div>
+          <div class="note-item">
+            <dt>触控板兼容</dt>
+            <dd>将设备句柄为零的鼠标输入归入触控板。实际兼容性取决于设备驱动。</dd>
+          </div>
+          <div class="note-item">
+            <dt>内置 18 种语言（含 RTL）</dt>
+            <dd>默认跟随系统语言（未匹配时回退英语），支持托盘菜单随时切换，并包含阿拉伯语与乌尔都语 RTL 适配。</dd>
+          </div>
+          <div class="note-item">
+            <dt>按键时无法修改设置？</dt>
+            <dd>请先松开所有鼠标按键，再切换左右手、暂停或恢复。这样可以避免拖动过程中主键发生变化。</dd>
+          </div>
+          <div class="note-item">
+            <dt>怎样恢复 Windows 主键？</dt>
+            <dd>从托盘菜单暂停或正常退出。若程序被强制结束，在 Windows 设置中搜索“鼠标”，再选择主鼠标按钮。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>所有数据只留在本机</h2>
+          <p>DualMouse 可完全离线使用，不发送遥测数据，不在后台联网，也不自动检查更新。</p>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>项目</th>
+                <th>本地位置或接口</th>
+                <th>行为说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>设备左右手偏好</td>
+                <td><code>%LOCALAPPDATA%\DualMouse\config.json</code><br><code>config.json.bak</code><br><code>config.json.corrupt-*.bak</code></td>
+                <td>仅保存设备路径、名称与左右手选择，不记录移动或点击历史。 上一版设置和最多 5 份损坏副本仅保存在本机，也可能包含设备标识。</td>
+              </tr>
+              <tr>
+                <td>界面语言</td>
+                <td><code>%LOCALAPPDATA%\DualMouse\language.txt</code></td>
+                <td>保存语言代码（或 <code>auto</code>）。</td>
+              </tr>
+              <tr>
+                <td>主键切换</td>
+                <td><code>SwapMouseButton</code></td>
+                <td>仅影响当前会话主键；暂停或正常退出时自动恢复系统保存的偏好。</td>
+              </tr>
+              <tr>
+                <td>开机启动</td>
+                <td><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></td>
+                <td><strong>首次使用默认关闭。</strong> 只有主动勾选后才写入 <code>DualMouse</code> 项，取消即删除。</td>
+              </tr>
+              <tr>
+                <td>网络访问</td>
+                <td>无（主动点击链接除外）</td>
+                <td>仅在设置窗口主动点击 <code>dualmouse.com</code> 时调用默认浏览器打开。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="uninstall-list">
+          <li>如已开启<strong>开机启动</strong>，请先取消勾选。</li>
+          <li>右键托盘图标选择<strong>退出</strong>，再删除 <span class="inline-code">DualMouse.exe</span>。</li>
+          <li>如需清除配置，删除 <span class="inline-code">%LOCALAPPDATA%\DualMouse</span> 文件夹。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="wrap download-grid">
+        <div class="download-lead">
+          <div class="section-head">
+            <h2>下载或从源码编译</h2>
+            <p>两种方式生成相同的单文件程序，已嵌入应用图标、清单及全部 18 个语言资源。</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/trizd/dualmouse/releases/latest">获取 DualMouse.exe</a>
+            <a class="btn btn-secondary" href="https://github.com/trizd/dualmouse">GitHub 源码</a>
+          </div>
+          <pre class="code-block"><code>.\run-tests.ps1
+.\build.ps1</code></pre>
+        </div>
+        <div class="verify-box">
+          <h3>未签名提示与校验</h3>
+          <p>发布包由 GitHub Actions 直接从本仓库源码编译，目前未做代码签名，首次运行时 Windows SmartScreen 可能提示“未知发布者”。</p>
+          <p>建议用 PowerShell（<span class="inline-code">Get-FileHash .\DualMouse.exe</span>）核对同版本发布的 <span class="inline-code">DualMouse.exe.sha256</span> 校验值，或直接在本机零依赖编译。</p>
+          <p>若程序被强制结束，可在 <strong>Windows 设置 → 鼠标</strong> 中手动恢复主键。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>DualMouse · MIT 协议 · Copyright (c) 2026 trizd</span>
+      <div class="footer-links">
+        <a href="https://github.com/trizd/dualmouse">GitHub</a>
+        <a href="https://github.com/trizd/dualmouse/releases/latest">Releases</a>
+        <a href="https://github.com/trizd/dualmouse/blob/main/SECURITY.md">安全策略</a>
+        <a href="https://github.com/trizd/dualmouse/blob/main/LICENSE">MIT 协议</a>
+        <a href="/" lang="en">English</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

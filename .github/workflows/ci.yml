@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check public site and release metadata
+        run: python tests/check_public.py
+
+      - name: Check site JavaScript
+        run: node --check site/public/app.js
+
+      - name: Validate localization files and line endings
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $en = Get-Content -LiteralPath 'languages\en-US.json' -Raw -Encoding UTF8 | ConvertFrom-Json
+          $enKeys = @($en.PSObject.Properties.Name | Sort-Object)
+          $langSource = [System.IO.File]::ReadAllText((Join-Path $PWD 'src\Services\Lang.cs'), [System.Text.Encoding]::UTF8)
+          $match = [regex]::Match($langSource, 'string\[\]\s+Codes\s*=\s*\{([^}]+)\}', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+          if (-not $match.Success) { throw 'Lang.Codes not found.' }
+          $codes = @([regex]::Matches($match.Groups[1].Value, '"([a-z]{2,3}-[A-Z]{2})"') | ForEach-Object { $_.Groups[1].Value })
+          $files = @(Get-ChildItem -LiteralPath 'languages' -Filter '*.json' | ForEach-Object { $_.BaseName })
+          $diff = Compare-Object $codes $files
+          if ($diff) { throw "Locale mismatch between Lang.cs and languages/: $($diff | Out-String)" }
+          Get-ChildItem -LiteralPath 'languages' -Filter '*.json' | ForEach-Object {
+            $obj = Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+            $keys = @($obj.PSObject.Properties.Name | Sort-Object)
+            if ((Compare-Object $enKeys $keys)) { throw "Key mismatch in $($_.Name)" }
+            foreach ($p in $obj.PSObject.Properties) {
+              if ([string]::IsNullOrWhiteSpace($p.Value)) { throw "Empty value for $($p.Name) in $($_.Name)" }
+            }
+            if ($obj.set -notmatch '\{0\}' -or $obj.set -notmatch '\{1\}') { throw "Invalid format placeholders in $($_.Name)" }
+          }
+          $crFiles = @(Get-ChildItem -Recurse -File | Where-Object {
+            $_.FullName -notmatch '\\\.git\\' -and $_.Extension -notin '.ico','.exe','.png','.pdb'
+          } | Where-Object {
+            [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8).Contains("`r")
+          })
+          if ($crFiles.Count -gt 0) { throw "CRLF found in: $(($crFiles.FullName) -join ', ')" }
+
+      - name: Run tests
+        shell: powershell
+        run: .\run-tests.ps1
+
+      - name: Build DualMouse.exe
+        shell: powershell
+        run: .\build.ps1

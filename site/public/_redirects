@@ -1,0 +1,5 @@
+/download   https://github.com/trizd/dualmouse/releases/latest  302
+/github     https://github.com/trizd/dualmouse                  302
+/zh         /zh-CN/                                             301
+/zh-cn      /zh-CN/                                             301
+/zh-cn/*    /zh-CN/:splat                                       301

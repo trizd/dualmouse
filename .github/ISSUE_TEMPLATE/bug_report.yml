@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a problem with DualMouse on Windows
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue.
+        **Privacy reminder:** `%LOCALAPPDATA%\DualMouse\config.json` contains Windows device paths that may include unique hardware identifiers. Please **redact or shorten them** before pasting.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect Mouse A and Mouse B
+        2. Set Mouse A to Left-handed (L)
+        3. Move Mouse B and click
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DualMouse version
+      placeholder: v0.2.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and display scaling
+      placeholder: Windows 11 24H2, 150% DPI
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Mouse / touchpad hardware (optional)
+      description: Brand, model, and connection mode (USB wired, 2.4 GHz receiver, Bluetooth, or precision touchpad). Do not include unredacted device paths.

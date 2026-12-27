@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DualMouse — Per-mouse left/right buttons for Windows</title>
+  <meta name="description" content="DualMouse remembers left-handed or right-handed primary buttons for each mouse on Windows 10/11. Offline, zero telemetry, open source.">
+  <link rel="canonical" href="https://dualmouse.com/">
+  <link rel="alternate" hreflang="en" href="https://dualmouse.com/">
+  <link rel="alternate" hreflang="zh-CN" href="https://dualmouse.com/zh-CN/">
+  <link rel="alternate" hreflang="x-default" href="https://dualmouse.com/">
+  <meta property="og:title" content="DualMouse — Per-mouse left/right buttons for Windows">
+  <meta property="og:description" content="Keep one mouse on each side of your keyboard. Move the one you want and Windows switches primary buttons automatically.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dualmouse.com/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/icon.svg" alt="" width="28" height="28">
+        <span>DualMouse</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#setup">Setup</a>
+        <a href="#behavior">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#download">Download</a>
+        <a class="nav-github" href="https://github.com/trizd/dualmouse">GitHub</a>
+        <a class="lang-switch" href="/zh-CN/" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>One mouse per hand. Windows adapts as you move.</h1>
+          <p class="hero-lead">DualMouse remembers whether each mouse on your Windows PC is left-handed or right-handed. Keep one on either side of your keyboard, share a single pointer, and let movement or scrolling switch primary buttons automatically.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/trizd/dualmouse/releases/latest">Download latest release</a>
+            <a class="btn btn-secondary" href="https://github.com/trizd/dualmouse">View source</a>
+          </div>
+          <p class="hero-meta">Windows 10/11 · .NET Framework 4.8 · MIT License · Offline, zero telemetry</p>
+        </div>
+
+        <div class="sim-frame" id="preview" role="region" data-sim data-mode="left" data-paused="false" tabindex="0" aria-label="Interactive DualMouse switching preview">
+          <div class="sim-bar">
+            <div class="sim-tray">
+              <svg class="tray-arrow" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M1 8L8 1v4.5h7v5H8V15L1 8z"/>
+              </svg>
+              <span class="sim-tray-text" aria-live="polite" data-tray-text>Left-handed · Mouse A</span>
+            </div>
+            <button type="button" class="pause-toggle" data-pause-btn aria-pressed="false">Pause auto-switch</button>
+          </div>
+          <div class="sim-body">
+            <p class="sim-instruction">Interactive preview — hover or tap a card to switch active mouse.</p>
+            <div class="sim-slots">
+              <div class="sim-slot" data-name="Mouse A" data-active="true" data-hand="left" tabindex="0" role="group" aria-label="Mouse A">
+                <div class="slot-head">
+                  <h2 class="slot-title">Mouse A</h2>
+                </div>
+                <p class="slot-state"><span class="state-dot" aria-hidden="true"></span><span data-slot-state>Active</span></p>
+                <div class="hand-controls">
+                  <button type="button" class="hand-btn" data-side="left" aria-pressed="true">Left (L)</button>
+                  <button type="button" class="hand-btn" data-side="right" aria-pressed="false">Right (R)</button>
+                </div>
+              </div>
+              <div class="sim-slot" data-name="Mouse B" data-active="false" data-hand="right" tabindex="0" role="group" aria-label="Mouse B">
+                <div class="slot-head">
+                  <h2 class="slot-title">Mouse B</h2>
+                </div>
+                <p class="slot-state"><span class="state-dot" aria-hidden="true"></span><span data-slot-state>Select card to edit</span></p>
+                <div class="hand-controls">
+                  <button type="button" class="hand-btn" data-side="left" aria-pressed="false" disabled>Left (L)</button>
+                  <button type="button" class="hand-btn" data-side="right" aria-pressed="true" disabled>Right (R)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sim-foot">
+            <span class="sim-primary-pill" data-primary-label>Physical right button is primary (Left-handed)</span>
+            <span class="sim-shortcut">Keys: <kbd>L</kbd> / <kbd>R</kbd></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup">
+      <div class="wrap setup-grid">
+        <div>
+          <div class="section-head">
+            <h2>Ready in under a minute</h2>
+            <p>No drivers, no background services, and no installer required.</p>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num">1</span>
+              <h3>Run DualMouse.exe</h3>
+              <p>Download the release executable or compile from source with PowerShell. The settings window opens automatically on first run.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">2</span>
+              <h3>Move each mouse and pick a hand</h3>
+              <p>Move your left-hand mouse and choose <strong>Left (L)</strong> to make its physical right button primary. Move the other mouse and keep <strong>Right (R)</strong>.</p>
+            </li>
+            <li class="step">
+              <span class="step-num">3</span>
+              <h3>Click Done</h3>
+              <p>Preferences save automatically. DualMouse stays in the notification area—orange left arrow for left-handed, blue right arrow for right-handed.</p>
+            </li>
+          </ol>
+        </div>
+        <figure class="setup-shot">
+          <img src="/settings-en.png" alt="DualMouse settings window on Windows showing Mouse 1 set to Left (L) active and Mouse 2 set to Right (R)" width="411" height="394" loading="lazy">
+          <figcaption>Actual DualMouse settings window (v0.2.0)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="behavior">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Built for real desk habits</h2>
+          <p>DualMouse uses Windows Raw Input to identify devices and calls <span class="inline-code">SwapMouseButton</span> for the current session without overwriting your saved Windows mouse setting.</p>
+        </div>
+        <dl class="notes-grid">
+          <div class="note-item">
+            <dt>Move or scroll before clicking</dt>
+            <dd>Move or scroll the other mouse before clicking. Small movements are filtered to avoid accidental switches. Clicking from a dead stop can use the previous mapping; a single-device click switches after button release.</dd>
+          </div>
+          <div class="note-item">
+            <dt>Drag and multi-mouse safety</dt>
+            <dd>Automatic switching pauses while any button is held so dragging stays uninterrupted. If two mice press buttons at once, releasing them keeps the current mode.</dd>
+          </div>
+          <div class="note-item">
+            <dt>Manual pause anytime</dt>
+            <dd>Check <strong>Pause auto-switch</strong> in the tray menu to hand control back to Windows. The tray arrow turns gray until you resume; pausing resets on restart.</dd>
+          </div>
+          <div class="note-item">
+            <dt>Two live cards, unlimited saved mice</dt>
+            <dd>The settings window displays your two most recently used devices. Using a third replaces the least recently used card without erasing its saved preference.</dd>
+          </div>
+          <div class="note-item">
+            <dt>Precision touchpad support</dt>
+            <dd>Mouse packets with a zero device handle are grouped as touchpad input. Actual behavior depends on your touchpad driver.</dd>
+          </div>
+          <div class="note-item">
+            <dt>18 languages, including RTL</dt>
+            <dd>Automatically follows your Windows display language (with English fallback) and lets you switch anytime from the tray menu, including Arabic and Urdu RTL layouts.</dd>
+          </div>
+          <div class="note-item">
+            <dt>Why did my change have no effect?</dt>
+            <dd>Release all mouse buttons before changing hands, pausing or resuming. This keeps the primary button stable during a drag.</dd>
+          </div>
+          <div class="note-item">
+            <dt>How do I restore my Windows setting?</dt>
+            <dd>Pause or exit from the tray. After a forced shutdown, search for “Mouse” in Windows Settings and select your primary button.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Everything stays on your PC</h2>
+          <p>DualMouse works fully offline. It collects no telemetry, opens no background connections, and never checks for updates.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Location or API</th>
+                <th>What DualMouse does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Device hand preferences</td>
+                <td><code>%LOCALAPPDATA%\DualMouse\config.json</code><br><code>config.json.bak</code><br><code>config.json.corrupt-*.bak</code></td>
+                <td>Stores device path, name, and left/right choice locally. No input history is saved. Backups may contain the same device identifiers. The previous settings and up to five damaged copies stay on your PC.</td>
+              </tr>
+              <tr>
+                <td>Interface language</td>
+                <td><code>%LOCALAPPDATA%\DualMouse\language.txt</code></td>
+                <td>Stores your chosen language code (or <code>auto</code>).</td>
+              </tr>
+              <tr>
+                <td>Primary button switch</td>
+                <td><code>SwapMouseButton</code></td>
+                <td>Changes the session primary button only. Pausing or exiting normally restores the saved Windows preference.</td>
+              </tr>
+              <tr>
+                <td>Run at startup</td>
+                <td><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></td>
+                <td><strong>Off by default.</strong> Only written when you opt in; unchecking removes the <code>DualMouse</code> entry.</td>
+              </tr>
+              <tr>
+                <td>Network access</td>
+                <td>None (except explicit link click)</td>
+                <td>Only clicking <code>dualmouse.com</code> inside Settings opens your default browser.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="uninstall-list">
+          <li>Uncheck <strong>Run at startup</strong> if you enabled it.</li>
+          <li>Right-click the tray icon, choose <strong>Exit</strong>, and delete <span class="inline-code">DualMouse.exe</span>.</li>
+          <li>To remove saved preferences, delete <span class="inline-code">%LOCALAPPDATA%\DualMouse</span>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="wrap download-grid">
+        <div class="download-lead">
+          <div class="section-head">
+            <h2>Download or build from source</h2>
+            <p>Both options produce the same single-file Windows executable with embedded icon, manifest, and all 18 language resources.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/trizd/dualmouse/releases/latest">Get DualMouse.exe</a>
+            <a class="btn btn-secondary" href="https://github.com/trizd/dualmouse">Source on GitHub</a>
+          </div>
+          <pre class="code-block"><code>.\run-tests.ps1
+.\build.ps1</code></pre>
+        </div>
+        <div class="verify-box">
+          <h3>Unsigned binary &amp; verification</h3>
+          <p>Prebuilt releases are compiled directly from source by GitHub Actions and are currently unsigned, so Windows SmartScreen may show an "Unknown publisher" warning on first run.</p>
+          <p>Verify the accompanying <span class="inline-code">DualMouse.exe.sha256</span> checksum against your download with PowerShell (<span class="inline-code">Get-FileHash .\DualMouse.exe</span>), or compile locally with zero external dependencies.</p>
+          <p>If DualMouse is ever force-closed while swapped, reset your primary button under <strong>Windows Settings → Mouse</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>DualMouse · MIT License · Copyright (c) 2026 trizd</span>
+      <div class="footer-links">
+        <a href="https://github.com/trizd/dualmouse">GitHub</a>
+        <a href="https://github.com/trizd/dualmouse/releases/latest">Releases</a>
+        <a href="https://github.com/trizd/dualmouse/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/trizd/dualmouse/blob/main/LICENSE">MIT License</a>
+        <a href="/zh-CN/" lang="zh-CN">简体中文</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

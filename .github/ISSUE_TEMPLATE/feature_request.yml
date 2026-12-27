@@ -1,0 +1,16 @@
+name: Feature request or translation
+description: Suggest an improvement or update one of the 18 translations
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or idea
+      description: Describe the use case, UI improvement, or translation fix.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposed details (optional)
+      description: Include locale code (for example `de-DE`) or suggested wording if proposing a translation update.

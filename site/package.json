@@ -1,0 +1,9 @@
+{
+  "name": "dualmouse-site",
+  "private": true,
+  "scripts": {
+    "check": "python ../tests/check_public.py && node --check public/app.js",
+    "preview:deploy": "npm run check && cf deploy ./public --dry-run",
+    "deploy": "npm run check && cf deploy ./public"
+  }
+}

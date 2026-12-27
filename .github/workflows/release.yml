@@ -1,0 +1,70 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check public site and release metadata
+        run: python tests/check_public.py
+
+      - name: Check site JavaScript
+        run: node --check site/public/app.js
+
+      - name: Verify tag matches AssemblyVersion
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+)$') { throw "Expected tag format vX.Y.Z, got $tag" }
+          $expected = "$($Matches[1]).0"
+          $prog = Get-Content -LiteralPath 'src\Program.cs' -Raw -Encoding UTF8
+          if ($prog -notmatch "AssemblyVersion\(`"$([regex]::Escape($expected))`"\)") {
+            throw "AssemblyVersion in src/Program.cs does not match tag $tag (expected $expected)"
+          }
+
+      - name: Run tests
+        shell: powershell
+        run: .\run-tests.ps1
+
+      - name: Build DualMouse.exe
+        shell: powershell
+        run: .\build.ps1
+
+      - name: Generate SHA-256 checksum
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $hash = (Get-FileHash -LiteralPath 'DualMouse.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
+          [System.IO.File]::WriteAllText("$PWD\DualMouse.exe.sha256", "$hash  DualMouse.exe`n", (New-Object System.Text.UTF8Encoding($false)))
+          "HASH=$hash" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Publish GitHub Release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $template = @'
+          ### Checksum (SHA-256)
+          ```text
+          __HASH__  DualMouse.exe
+          ```
+
+          ### Windows SmartScreen note
+          `DualMouse.exe` is built directly from source in this repository by GitHub Actions and is currently unsigned, so Windows SmartScreen may show an "Unknown publisher" prompt. Verify the SHA-256 hash above before running, or build locally with `.\build.ps1`.
+          '@
+          $notes = $template.Replace('__HASH__', $env:HASH)
+          gh release create $env:GITHUB_REF_NAME --verify-tag DualMouse.exe DualMouse.exe.sha256 --title "DualMouse $env:GITHUB_REF_NAME" --notes $notes --generate-notes
