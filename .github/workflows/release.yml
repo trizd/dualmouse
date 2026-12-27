@@ -67,4 +67,5 @@ jobs:
           `DualMouse.exe` is built directly from source in this repository by GitHub Actions and is currently unsigned, so Windows SmartScreen may show an "Unknown publisher" prompt. Verify the SHA-256 hash above before running, or build locally with `.\build.ps1`.
           '@
           $notes = $template.Replace('__HASH__', $env:HASH)
-          gh release create $env:GITHUB_REF_NAME --verify-tag DualMouse.exe DualMouse.exe.sha256 --title "DualMouse $env:GITHUB_REF_NAME" --notes $notes --generate-notes
+          [System.IO.File]::WriteAllText("$PWD\release-notes.md", $notes, (New-Object System.Text.UTF8Encoding($false)))
+          gh release create $env:GITHUB_REF_NAME --verify-tag DualMouse.exe DualMouse.exe.sha256 --title "DualMouse $env:GITHUB_REF_NAME" --notes-file release-notes.md --generate-notes
